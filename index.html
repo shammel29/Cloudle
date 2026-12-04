@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudle: The cloud isn't in the sky</title>
+  <meta name="description" content="A guessing game about where the cloud really lives: data centers, AI, energy, and water. Guess the number, get closer, learn as you go.">
+  <meta property="og:title" content="Cloudle">
+  <meta property="og:description" content="The cloud isn't in the sky. Guess the numbers behind data centers and AI.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+
+    <!-- START -->
+    <section id="screen-start" class="screen active">
+      <div class="hero">
+        <div class="logo">☁️</div>
+        <h1>Cloudle</h1>
+        <p class="tagline">The cloud isn't in the sky.</p>
+      </div>
+      <p class="lead">Guess the numbers behind the data centers that run your phone, your apps, and AI. The closer you get, the more points you score. Learn as you go.</p>
+      <ul class="howto">
+        <li><span>🎚️</span> Drag to guess</li>
+        <li><span>🎯</span> Closer = more points</li>
+        <li><span>⏱️</span> 9 rounds, about 3 minutes</li>
+      </ul>
+      <button class="btn primary" id="btn-start">Play</button>
+      <button class="link" data-open="about">Sources, math &amp; how this was made</button>
+    </section>
+
+    <!-- INFO CARD (definitions) -->
+    <section id="screen-card" class="screen">
+      <p class="kicker" id="card-kicker"></p>
+      <h2 id="card-title"></h2>
+      <div id="card-body" class="card-body"></div>
+      <p class="source-line" id="card-source"></p>
+      <button class="btn primary" id="btn-card-next">Continue</button>
+    </section>
+
+    <!-- ROUND -->
+    <section id="screen-round" class="screen">
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="kicker" id="round-kicker"></p>
+      <div class="where" id="round-where"></div>
+      <h2 class="question" id="round-question"></h2>
+
+      <div class="guess-box">
+        <div class="guess-value" id="guess-value">0</div>
+        <div class="guess-unit" id="guess-unit"></div>
+      </div>
+      <input type="range" id="slider" min="0" max="1000" step="1" value="500" aria-label="Your guess">
+      <div class="slider-ends"><span id="slider-min"></span><span id="slider-max"></span></div>
+      <div class="nudge">
+        <button class="btn small" id="btn-minus" aria-label="Lower">−</button>
+        <button class="btn small" id="btn-plus" aria-label="Higher">+</button>
+      </div>
+      <button class="btn primary" id="btn-lock">Lock in guess</button>
+    </section>
+
+    <!-- REVEAL -->
+    <section id="screen-reveal" class="screen">
+      <div class="progress"><div class="progress-fill" id="progress-fill-2"></div></div>
+      <p class="kicker" id="reveal-kicker"></p>
+      <div class="result">
+        <div class="result-row"><span>Your guess</span><strong id="reveal-guess"></strong></div>
+        <div class="result-row answer"><span>Real answer</span><strong id="reveal-answer"></strong></div>
+        <div class="points"><span id="reveal-points"></span> <small>/ 100</small></div>
+        <p class="verdict" id="reveal-verdict"></p>
+      </div>
+      <h3>What you just learned</h3>
+      <div id="reveal-learn" class="learn"></div>
+      <details class="math">
+        <summary>Show the math &amp; sources</summary>
+        <p id="reveal-math"></p>
+        <p class="assume"><b>Assumptions:</b> <span id="reveal-assume"></span></p>
+        <ul id="reveal-sources" class="sources"></ul>
+      </details>
+      <button class="btn primary" id="btn-next">Next</button>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen">
+      <p class="kicker">You made it to</p>
+      <div class="tier-emoji" id="end-emoji"></div>
+      <h2 id="end-tier"></h2>
+      <p class="score-big"><span id="end-score"></span><small> / 900</small></p>
+      <div class="squares" id="end-squares"></div>
+      <button class="btn primary" id="btn-share">Share my score</button>
+      <p class="copied" id="copied" hidden>Copied! Paste it anywhere.</p>
+
+      <h3>Three things to take with you</h3>
+      <ol class="takeaways">
+        <li><b>The cloud is physical.</b> It's servers in buildings, using electricity and often water. You've probably walked past one.</li>
+        <li><b>One use is small. The total is huge and growing.</b> A single prompt is tiny next to a drive or a burger, but data centers worldwide are on track to double their electricity use by 2030.</li>
+        <li><b>The future is still being decided.</b> Chips keep getting more efficient, but demand is growing faster. Where data centers go, what powers them, and what we use them for are choices people are making now.</li>
+      </ol>
+      <button class="btn" id="btn-again">Play again</button>
+      <button class="link" data-open="about">Sources, math &amp; how this was made</button>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="screen-about" class="screen">
+      <h2>About Cloudle</h2>
+      <p>Cloudle was made for Colby College's CS232 (Computer Organization) after a visit to the data center in Miller Library. The goal: help people who don't think of themselves as "tech people" understand what the cloud actually is, how AI fits in, and what's coming.</p>
+
+      <h3>How scoring works</h3>
+      <p>Most answers span huge ranges, so closeness is measured in powers of 10. Within about 25% of the answer is 100 points. 10 times off is about 50. 100 times off is 0. Percent questions are scored on how many points you're off.</p>
+
+      <h3>Honest about uncertainty</h3>
+      <p>These are the best published estimates I could find, not exact measurements. Energy per AI prompt depends on the model, the prompt, and the company's data centers. Carbon depends on when and where the electricity is made. Every round shows its assumptions under "Show the math."</p>
+
+      <h3>All sources</h3>
+      <ul class="sources" id="all-sources"></ul>
+
+      <h3>How AI was used</h3>
+      <p id="ai-note">I used Claude (Anthropic) to help find and summarize sources, suggest comparisons and wording options, and write the code. I chose the concept, the comparisons, the definitions, and the design, and I checked every number against its source.</p>
+
+      <button class="btn primary" id="btn-about-back">Back</button>
+    </section>
+
+  </main>
+  <script src="rounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
