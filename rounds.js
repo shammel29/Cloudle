@@ -83,15 +83,15 @@ const ROUNDS = [
     type: "pct", min: 0, max: 100, answer: 15, unit: "%",
     learn: [
       "<b>The other ~85%</b> is the internet you already use: streaming, photo backup, email, search, online banking and shopping, school systems, games, and social media.",
-      "<b>AI you didn't know was AI:</b> Europe's main weather center now runs an AI forecast model that uses about 1,000 times less energy per forecast. The FDA lists over 1,600 AI medical devices, mostly for reading scans, and none of them are chatbots. AlphaFold predicted the shapes of ~200 million proteins and won the 2024 Nobel Prize in Chemistry.",
+      "<b>AI you didn't know was AI:</b> Europe's main weather center now runs an AI forecast model that uses about 1,000 times less energy per forecast. The FDA lists over 1,700 AI medical devices, mostly for reading scans, and as of September 2026 none of them used chatbot-style AI (large language models). AlphaFold predicted the shapes of ~200 million proteins and won the 2024 Nobel Prize in Chemistry.",
       "Even Krillion uses AI, to help rate how rare every answer is."
     ],
     math: "IEA: AI servers were ~15% of total data center energy in 2024. AI is the fastest-growing part, though.",
-    assumptions: "Estimates of AI's share vary by source and are rising quickly. EPRI estimated 10-20% for 2024.",
+    assumptions: "Estimates of AI's share vary by source and are rising quickly. EPRI estimated 10-20% in 2024 and 15-25% in its 2026 update.",
     sources: [
       "IEA, Energy and AI (Apr 2025)",
       "ECMWF, \"ECMWF's AI forecasts become operational\" (Feb 2025)",
-      "US FDA, AI-Enabled Medical Device List (Sept 2026 update)",
+      "US FDA, AI-Enabled Medical Device List (Sept 2026 data, via Nemko, Dec 2026; LLM note via The Medical Futurist, 2026)",
       "Nobel Prize in Chemistry 2024 press release (Oct 9, 2024)"
     ]
   },
@@ -99,17 +99,17 @@ const ROUNDS = [
     stop: "Your life",
     where: ["🚗 The road", "⚡ The grid"],
     question: "Driving from Colby to just outside Boston (~170 miles) puts out as much CO₂ as how many AI prompts?",
-    type: "log", min: 100, max: 100000000, answer: 810000, unit: "AI prompts",
+    type: "log", min: 100, max: 100000000, answer: 760000, unit: "AI prompts",
     learn: [
       "One drive home is worth hundreds of thousands of AI prompts in carbon.",
       "That doesn't mean AI is free. It means the useful question is how much, and compared to what.",
       "Where and when the electricity is made matters too. The same prompt is cleaner on a grid with more wind, solar, hydro, or nuclear."
     ],
-    math: "Car: 170 mi × ~400 g CO₂/mile ≈ 68 kg. Prompt: 0.24 Wh × 0.350 kg CO₂/kWh (US-average grid) ≈ 0.084 g. 68,000 g ÷ 0.084 g ≈ 810,000.",
+    math: "Car: 170 mi × ~400 g CO₂/mile ≈ 68 kg. Prompt: 0.24 Wh × 0.373 kg CO₂/kWh (US-average grid, 823.1 lb/MWh) ≈ 0.09 g. 68,000 g ÷ 0.0896 g ≈ 760,000.",
     assumptions: "Average gas car (~22 mpg), tailpipe only. Uses the US-average grid for the prompt. Google's own reported number (0.03 g, counting its clean-energy purchases) would make it ~2.3 million. Distance is approximate.",
     sources: [
       "US EPA, \"Greenhouse Gas Emissions from a Typical Passenger Vehicle\" (Jun 2023)",
-      "US EPA, GHG Emission Factors Hub (Jan 2025), US-average electricity",
+      "US EPA, Power Profiler terms, calculations and data sources (rev. Jan 6, 2025), US-average 823.1 lb CO₂/MWh",
       "Elsworth et al., Google (Aug 2025)"
     ]
   },
